@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Payment</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<section class="hero">
+  <h2>Secure Online Payment</h2>
+  <p>Pay consultation fee to confirm appointment</p>
+
+  <a class="btn" href="https://rzp.io/l/yourpaymentlink">
+    Pay Now
+  </a>
+</section>
+<script>
+const params = new URLSearchParams(window.location.search);
+
+// keep booking data
+const bookingData = {
+  name: params.get("name"),
+  phone: params.get("phone"),
+  type: "online",
+  date: params.get("date"),
+  time: params.get("time"),
+  problem: params.get("problem")
+};
+
+// store temporarily in browser
+sessionStorage.setItem("onlineBooking", JSON.stringify(bookingData));
+</script>
+</body>
+</html>

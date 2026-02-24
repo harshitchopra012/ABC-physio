@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Book Appointment</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+  <h1>ABC Physiotherapy Clinic</h1>
+</header>
+
+<section class="section">
+  <h2 class="section-title">Book Physiotherapy Appointment</h2>
+
+  <form class="appointment-form" id="appointmentForm">
+
+    <div class="form-group">
+      <label for="name">Full Name</label>
+      <input id="name" type="text" required>
+    </div>
+
+    <div class="form-group">
+      <label for="phone">Phone Number</label>
+      <input id="phone" type="tel" required>
+    </div>
+
+    <div class="form-group">
+      <label for="type">Consultation Type</label>
+      <select id="type" required>
+        <option value="">Select consultation</option>
+        <option value="clinic">Clinic Visit</option>
+        <option value="online">Online Consultation</option>
+        <option value="home">Home Visit</option>
+      </select>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="date">Preferred Date</label>
+        <input id="date" type="date" required>
+      </div>
+
+      <div class="form-group">
+        <label for="time">Time Slot</label>
+        <select id="time" required>
+          <option>09:00 AM</option>
+          <option>10:00 AM</option>
+          <option>11:00 AM</option>
+          <option>12:00 PM</option>
+          <option>02:00 PM</option>
+          <option>03:00 PM</option>
+          <option>04:00 PM</option>
+          <option>05:00 PM</option>
+          <option>06:00 PM</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="problem">Patient Problem</label>
+      <textarea id="problem" rows="4"></textarea>
+    </div>
+
+    <button type="submit" class="btn form-submit">
+      Continue
+    </button>
+
+  </form>
+</section>
+
+<script>
+const form = document.getElementById("appointmentForm");
+const dateInput = document.getElementById("date");
+
+// Disable past dates
+const today = new Date();
+const yyyy = today.getFullYear();
+const mm = String(today.getMonth() + 1).padStart(2, "0");
+const dd = String(today.getDate()).padStart(2, "0");
+dateInput.min = `${yyyy}-${mm}-${dd}`;
+
+form.addEventListener("submit", async function (e) {
+  e.preventDefault();
+
+  const data = {
+    name: document.getElementById("name").value,
+    phone: document.getElementById("phone").value,
+    type: document.getElementById("type").value,
+    date: document.getElementById("date").value,
+    time: document.getElementById("time").value,
+    problem: document.getElementById("problem").value
+  };
+
+  if (data.type === "online") {
+    const query = new URLSearchParams(data).toString();
+    window.location.href = "payment.html?" + query;
+  } else {
+    await fetch("https://script.google.com/macros/s/AKfycbxwrlErDptOxD2JRrIgI6lyDoz9hzHwC130F8xoOGl9QQexlKAlQTcfetriyanDJjBq/exec", {
+      method: "POST",
+      body: JSON.stringify(data)
+    });
+
+    window.location.href = "success.html";
+  }
+});
+</script>
+
+</body>
+</html>
